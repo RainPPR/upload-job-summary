@@ -1,6 +1,9 @@
 name: 'Upload Job Summary'
 description: 'Upload a file content to GitHub Job Summary'
-author: 'Antigravity'
+author: 'RainPPR'
+branding:
+  icon: 'upload-cloud'
+  color: 'blue'
 inputs:
   path:
     description: 'The relative path to the file to upload'

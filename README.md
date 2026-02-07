@@ -8,12 +8,17 @@ A GitHub Action to easily upload file content to the GitHub Job Summary (`$GITHU
 - **Overwrite or Append**: Choose to replace the existing summary or append content to the end.
 - **High Compatibility**: Built as a composite action using `bash`, making it compatible with most runners and containers.
 
+## Requirements
+
+- **System**: Linux / Ubuntu (or Linux-based custom Docker images).
+- **Environment**: GitHub Actions runner with `bash` available.
+
 ## Usage
 
 ### Parameters
 
 | Name | Description | Required | Default |
-|------|-------------|----------|---------|
+| - | - | - | - |
 | `path` | Relative path to the file content to be uploaded. | **Yes** | N/A |
 | `overwrite` | Whether to overwrite the existing Job Summary. If `false`, content is appended with a trailing newline. | No | `false` |
 
