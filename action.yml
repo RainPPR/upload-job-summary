@@ -1,0 +1,31 @@
+name: 'Upload Job Summary'
+description: 'Upload a file content to GitHub Job Summary'
+author: 'Antigravity'
+inputs:
+  path:
+    description: 'The relative path to the file to upload'
+    required: true
+  overwrite:
+    description: 'Whether to overwrite the existing job summary'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Upload Job Summary
+      shell: bash
+      run: |
+        FILE_PATH="${{ inputs.path }}"
+        OVERWRITE="${{ inputs.overwrite }}"
+        
+        if [ ! -f "$FILE_PATH" ]; then
+          echo "::error::File not found: $FILE_PATH"
+          exit 1
+        fi
+        
+        if [ "$OVERWRITE" = "true" ]; then
+          cat "$FILE_PATH" > "$GITHUB_STEP_SUMMARY"
+        else
+          cat "$FILE_PATH" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+        fi
